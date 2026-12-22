@@ -12,11 +12,23 @@ const wipe = document.querySelector('.wipe');
 const pane = document.querySelector('.window');
 if (wipe && pane) {
   const hint = pane.querySelector('.window-hint');
+  let frame = 0;
   const draw = () => {
-    pane.style.setProperty('--edge', `calc(28px + (100% - 56px) * ${wipe.value / 100})`);
-    hint.textContent = wipe.value > 96 ? 'Gotowe. Teraz Twoje okna?' : 'Przesuń ściągaczkę';
+    frame = 0;
+    pane.style.setProperty('--p', wipe.value / 100);
+    const text = wipe.value > 96 ? 'Gotowe. Teraz Twoje okna?' : 'Przesuń ściągaczkę';
+    if (hint.textContent !== text) hint.textContent = text;
   };
-  wipe.addEventListener('input', draw);
+  // Najwyżej jedno rysowanie na klatkę ekranu
+  wipe.addEventListener('input', () => { if (!frame) frame = requestAnimationFrame(draw); });
+  // Strzałki przesuwają o 5%, a mysz i palec płynnie
+  wipe.addEventListener('keydown', (e) => {
+    const step = { ArrowRight: 5, ArrowUp: 5, ArrowLeft: -5, ArrowDown: -5 }[e.key];
+    if (!step) return;
+    e.preventDefault();
+    wipe.value = Number(wipe.value) + step;
+    wipe.dispatchEvent(new Event('input'));
+  });
   draw();
 }
 

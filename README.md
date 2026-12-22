@@ -9,6 +9,7 @@ Gotowa strona statyczna. Nie wymaga instalacji ani budowania: wystarczy otworzy�
 | `404.html` | strona błędu |
 | `assets/style.css` | wygląd; kolory są na początku, w `:root` |
 | `assets/script.js` | ściągaczka, wybór usług, formularz, opinie |
+| `assets/szyba-brud.webp` | obraz brudu na szybie w nagłówku |
 | `assets/fonts/` | kroje pisma z licencjami OFL |
 | `robots.txt`, `sitemap.xml` | informacje dla wyszukiwarek |
 
