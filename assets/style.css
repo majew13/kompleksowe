@@ -57,7 +57,7 @@ h2{font-size:clamp(34px,4vw,52px);line-height:1.05;letter-spacing:-.03em}
 .hero-text p{max-width:31em;color:#E6EEF9;font-size:20px;line-height:1.5}
 .hero-actions{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px}
 .hero-actions .link{color:#fff;font-size:18px}
-.window{--p:.6;position:relative;flex:1 1 560px;min-width:0;height:620px;max-height:74vw;min-height:420px;overflow:hidden;background:#BFDDF3}
+.window{--p:0;position:relative;flex:1 1 560px;min-width:0;height:620px;max-height:74vw;min-height:420px;overflow:hidden;background:#BFDDF3}
 .window>svg{position:absolute;inset:0;width:100%;height:100%}
 /* Przesuwają się tylko gotowe warstwy (transform), dlatego ruch jest płynny. */
 .dirt,.dirt img,.squeegee{position:absolute;inset:0;width:100%;height:100%;will-change:transform;pointer-events:none}

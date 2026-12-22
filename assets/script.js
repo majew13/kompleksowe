@@ -13,12 +13,38 @@ const pane = document.querySelector('.window');
 if (wipe && pane) {
   const hint = pane.querySelector('.window-hint');
   let frame = 0;
+  // Pozycja jest zapisana tylko w przeglądarce gościa i tylko do północy.
+  // Pierwsze wejście danego dnia zaczyna się od brudnego okna.
+  const KEY = 'sciagaczka';
+  const today = () => new Date().toLocaleDateString('sv-SE');
+  let day = today();
+  const save = () => {
+    try { localStorage.setItem(KEY, JSON.stringify({ day: today(), value: Number(wipe.value) })); } catch { /* brak dostępu do pamięci */ }
+  };
+  const load = () => {
+    try {
+      const saved = JSON.parse(localStorage.getItem(KEY));
+      if (saved && saved.day === today() && saved.value >= 0 && saved.value <= 100) return saved.value;
+      localStorage.removeItem(KEY);
+    } catch { /* brak dostępu do pamięci */ }
+    return 0;
+  };
   const draw = () => {
     frame = 0;
     pane.style.setProperty('--p', wipe.value / 100);
     const text = wipe.value > 96 ? 'Gotowe. Teraz Twoje okna?' : 'Przesuń ściągaczkę';
     if (hint.textContent !== text) hint.textContent = text;
   };
+  const resetAtMidnight = () => {
+    if (day === today()) return;
+    day = today();
+    wipe.value = load();
+    draw();
+  };
+  setInterval(resetAtMidnight, 15000);
+  document.addEventListener('visibilitychange', resetAtMidnight);
+  window.addEventListener('pageshow', resetAtMidnight);
+  wipe.addEventListener('change', save);
   // Najwyżej jedno rysowanie na klatkę ekranu
   wipe.addEventListener('input', () => { if (!frame) frame = requestAnimationFrame(draw); });
   // Strzałki przesuwają o 5%, a mysz i palec płynnie
@@ -28,7 +54,9 @@ if (wipe && pane) {
     e.preventDefault();
     wipe.value = Number(wipe.value) + step;
     wipe.dispatchEvent(new Event('input'));
+    save();
   });
+  wipe.value = load();
   draw();
 }
 

@@ -28,6 +28,9 @@ Gotowa strona statyczna. Nie wymaga instalacji ani budowania: wystarczy otworzy�
 W darmowym planie GitHub Pages wymaga publicznego repozytorium. Nie wgrywaj do niego haseł.
 Nie podłączaj jeszcze domeny kompleksowesprzatanie.pl: zastąpiłoby to obecną stronę na WordPressie.
 
+## Ściągaczka
+Pierwsze wejście danego dnia pokazuje brudne okno. Gdy gość przesunie ściągaczkę, jej pozycja zapisuje się w jego przeglądarce (localStorage, wpis `sciagaczka`) i znika po północy według zegara jego urządzenia. Zapis zawiera tylko datę i pozycję i nie jest nigdzie wysyłany.
+
 ## Formularz
 GitHub Pages nie wysyła wiadomości. Formularz sprawdza dane i otwiera gotowy e-mail w programie pocztowym klienta, który musi kliknąć „Wyślij”. Strona nie zapisuje danych. Zwykła wysyłka wymaga usługi formularzy albo WordPressa oraz polityki prywatności.
 
